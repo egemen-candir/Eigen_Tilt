@@ -1,0 +1,80 @@
+{
+  "name": "beta_neutral_ls",
+  "description": "Dollar- & Beta-Neutral Stat-Arb / Multi-Factor Long/Short (0% Net, 200% Gross, Beta in [-0.05, +0.05], Sector Neutral +/-2%, Tight Crowding & DTC Guard)",
+  "nav_usd": 50000000.0,
+  "benchmark_type": "NONE",
+  "deduplicate_benchmark_cik": false,
+  "objective": {
+    "mode": "ALPHA_MAX",
+    "alpha_weight": 1.0,
+    "risk_aversion_total_factor": 6.0,
+    "risk_aversion_total_specific": 3.0,
+    "risk_aversion_active_factor": 0.0,
+    "risk_aversion_active_specific": 0.0,
+    "factor_tilt_weights": {},
+    "risk_free_rate": 0.0
+  },
+  "constraints": {
+    "book_type": "LONG_SHORT",
+    "net_exposure_min": -0.02,
+    "net_exposure_max": 0.02,
+    "gross_exposure_min": 0.50,
+    "gross_exposure_max": 2.00,
+    "max_short_exposure": 1.02,
+    "beta_min": -0.05,
+    "beta_max": 0.05,
+    "min_weight": -0.025,
+    "max_weight": 0.025,
+    "max_short_weight": 0.025,
+    "max_total_vol": 0.08,
+    "default_sector_active_band": 0.025,
+    "style_bounds": {
+      "Beta": [-0.10, 0.10],
+      "Size": [-0.25, 0.25],
+      "Residual Volatility": [-0.30, 0.15]
+    },
+    "max_days_to_liquidate": 2.0,
+    "adv_participation": 0.10,
+    "min_adv_usd": 10000000.0,
+    "block_extreme_squeeze_shorts": true,
+    "block_crowded_shorts": false,
+    "max_crowded_short_pct": 0.10,
+    "max_weighted_short_dtc": 5.0,
+    "auto_relax_on_infeasible": true
+  },
+  "costs": {
+    "enable_linear_tc": true,
+    "linear_tc_bps": 5.0,
+    "use_liquidity_spread_model": true,
+    "spread_base_bps": 2.0,
+    "spread_coeff_bps": 2000.0,
+    "enable_market_impact": true,
+    "market_impact_kappa": 0.15,
+    "adv_floor_usd": 500000.0,
+    "cost_aversion": 1.0,
+    "enable_borrow_cost": true,
+    "borrow_rate_low_bps": 35.0,
+    "borrow_rate_elevated_bps": 100.0,
+    "borrow_rate_crowded_bps": 350.0,
+    "borrow_rate_extreme_bps": 1200.0
+  },
+  "tax": {
+    "enabled": false
+  },
+  "cardinality": {
+    "mode": "NONE"
+  },
+  "alpha": {
+    "source": "factor_composite",
+    "factor_weights": {
+      "Momentum": 0.30,
+      "Profitability": 0.35,
+      "Value": 0.25,
+      "Residual Volatility": -0.10
+    },
+    "alpha_scale": 0.03,
+    "neutralize_market": true,
+    "neutralize_sectors": true,
+    "neutralize_styles": ["Beta", "Size"]
+  }
+}

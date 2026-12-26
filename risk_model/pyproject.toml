@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "us-risk-model"
+version = "1.1.0"
+description = "Standalone US Equity Cross-Sectional Fundamental Factor Risk Model (B, F, D) with Live Book Engine, Stress Shocks, and CSV/Parquet/NPZ Exports"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{name = "Egemen Candir"}]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "scipy>=1.11.0",
+    "pyarrow>=14.0.0",
+    "requests>=2.31.0",
+    "streamlit>=1.36.0",
+    "plotly>=5.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/egemen-candir/Eigen_Tilt"
+Repository = "https://github.com/egemen-candir/Eigen_Tilt"
+
+[project.scripts]
+us-risk-model = "us_risk_model.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

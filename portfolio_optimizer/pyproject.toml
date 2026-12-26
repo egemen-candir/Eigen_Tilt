@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-optimizer"
+version = "1.0.0"
+description = "Standalone Conic Factor-Model US Equity Portfolio Optimizer (CVXPY/CLARABEL/HiGHS, Two-Sided Tax Lots, IRC §1091/§1259, Multi-Account Households, Net Financing)"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{name = "Egemen Candir"}]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "scipy>=1.11.0",
+    "pyarrow>=14.0.0",
+    "cvxpy>=1.5.0",
+    "clarabel>=0.9.0",
+    "highspy>=1.7.0",
+    "streamlit>=1.36.0",
+    "plotly>=5.20.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/egemen-candir/Eigen_Tilt"
+Repository = "https://github.com/egemen-candir/Eigen_Tilt"
+
+[project.scripts]
+portfolio-optimizer = "portfolio_optimizer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

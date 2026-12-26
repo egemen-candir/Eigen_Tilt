@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Local data caches and generated risk-model outputs
+data/
+results/
+*.parquet
+*.npz
+
+# Secrets / environment
+.env
+*.key
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

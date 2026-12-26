@@ -1,0 +1,62 @@
+{
+  "name": "quality_value_tilt",
+  "description": "Smart-Beta Quality + Value Factor Tilt (Long-Only, 2.5% TE Cap, Neutral Beta & Sectors, Concentrated Max 100 Names via 2-Stage Polish)",
+  "nav_usd": 25000000.0,
+  "benchmark_type": "TOP_500_CAP",
+  "deduplicate_benchmark_cik": true,
+  "objective": {
+    "mode": "FACTOR_TILT",
+    "alpha_weight": 0.0,
+    "risk_aversion_total_factor": 0.0,
+    "risk_aversion_total_specific": 0.0,
+    "risk_aversion_active_factor": 2.5,
+    "risk_aversion_active_specific": 2.5,
+    "factor_tilt_weights": {
+      "Profitability": 0.45,
+      "Value": 0.40,
+      "Leverage": -0.15
+    },
+    "risk_free_rate": 0.0
+  },
+  "constraints": {
+    "book_type": "LONG_ONLY",
+    "min_cash": 0.0,
+    "max_cash": 0.0,
+    "net_exposure_min": 1.0,
+    "net_exposure_max": 1.0,
+    "gross_exposure_min": 1.0,
+    "gross_exposure_max": 1.0,
+    "max_short_exposure": 0.0,
+    "min_weight": 0.0,
+    "max_weight": 0.06,
+    "max_tracking_error": 0.025,
+    "default_sector_active_band": 0.03,
+    "style_active_bounds": {
+      "Beta": [-0.10, 0.10],
+      "Residual Volatility": [-0.40, 0.10]
+    },
+    "min_adv_usd": 5000000.0,
+    "auto_relax_on_infeasible": true
+  },
+  "costs": {
+    "enable_linear_tc": true,
+    "linear_tc_bps": 4.0,
+    "enable_market_impact": false,
+    "cost_aversion": 0.5,
+    "enable_borrow_cost": false
+  },
+  "tax": {
+    "enabled": false
+  },
+  "cardinality": {
+    "mode": "CONVEX_POLISH",
+    "max_names": 100,
+    "min_holding_weight": 0.0025,
+    "min_trade_weight": 0.0,
+    "reweighted_l1_iters": 1
+  },
+  "alpha": {
+    "source": "none",
+    "factor_weights": {}
+  }
+}

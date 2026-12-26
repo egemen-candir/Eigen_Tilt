@@ -1,0 +1,14 @@
+EigenTilt
+Copyright 2026 Egemen Candir
+https://github.com/egemen-candir/Eigen_Tilt
+
+This product includes two standalone open-source quantitative equity engines
+(`risk_model` / `us-risk-model` and `portfolio_optimizer` / `portfolio-optimizer`)
+licensed under the Apache License, Version 2.0.
+
+Analytical & Regulatory Notice:
+This software is an analytical, educational, and quantitative research tool.
+Nothing in this repository constitutes tax, legal, accounting, or investment
+advice, nor does this project make any alpha or investment performance claims.
+Users are solely responsible for verifying compliance with applicable tax laws,
+securities regulations, and third-party market-data license agreements.

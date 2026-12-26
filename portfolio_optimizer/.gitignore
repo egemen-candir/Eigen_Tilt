@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Generated optimization audit bundles and local demo risk snapshots
+results/
+sample_risk_runs/
+*.parquet
+*.npz
+
+# Secrets / environment
+.env
+*.key
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

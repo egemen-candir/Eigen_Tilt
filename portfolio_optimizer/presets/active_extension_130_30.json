@@ -1,0 +1,80 @@
+{
+  "name": "active_extension_130_30",
+  "description": "130/30 Active Extension (100% Net, 160% Gross, 30% Short Cap, Extreme Squeeze Blocked, Short DTC <= 6d, 3.5% TE Cap)",
+  "nav_usd": 100000000.0,
+  "benchmark_type": "TOP_1000_CAP",
+  "deduplicate_benchmark_cik": false,
+  "objective": {
+    "mode": "ALPHA_MAX",
+    "alpha_weight": 1.0,
+    "risk_aversion_total_factor": 0.0,
+    "risk_aversion_total_specific": 0.0,
+    "risk_aversion_active_factor": 3.0,
+    "risk_aversion_active_specific": 2.5,
+    "factor_tilt_weights": {},
+    "risk_free_rate": 0.0
+  },
+  "constraints": {
+    "book_type": "ACTIVE_EXTENSION",
+    "net_exposure_min": 1.0,
+    "net_exposure_max": 1.0,
+    "gross_exposure_min": 1.0,
+    "gross_exposure_max": 1.60,
+    "max_short_exposure": 0.30,
+    "beta_min": 0.90,
+    "beta_max": 1.10,
+    "min_weight": -0.02,
+    "max_weight": 0.07,
+    "max_short_weight": 0.02,
+    "max_tracking_error": 0.035,
+    "default_sector_active_band": 0.04,
+    "style_active_bounds": {
+      "Beta": [-0.25, 0.25],
+      "Size": [-0.50, 0.50],
+      "Short Interest": [-0.60, 0.30]
+    },
+    "max_days_to_liquidate": 3.0,
+    "adv_participation": 0.10,
+    "min_adv_usd": 5000000.0,
+    "block_extreme_squeeze_shorts": true,
+    "block_crowded_shorts": false,
+    "max_crowded_short_pct": 0.15,
+    "max_weighted_short_dtc": 6.0,
+    "auto_relax_on_infeasible": true
+  },
+  "costs": {
+    "enable_linear_tc": true,
+    "linear_tc_bps": 5.0,
+    "use_liquidity_spread_model": true,
+    "spread_base_bps": 2.0,
+    "spread_coeff_bps": 2200.0,
+    "enable_market_impact": true,
+    "market_impact_kappa": 0.15,
+    "adv_floor_usd": 500000.0,
+    "cost_aversion": 1.0,
+    "enable_borrow_cost": true,
+    "borrow_rate_low_bps": 35.0,
+    "borrow_rate_elevated_bps": 100.0,
+    "borrow_rate_crowded_bps": 350.0,
+    "borrow_rate_extreme_bps": 1200.0
+  },
+  "tax": {
+    "enabled": false
+  },
+  "cardinality": {
+    "mode": "NONE"
+  },
+  "alpha": {
+    "source": "factor_composite",
+    "factor_weights": {
+      "Momentum": 0.35,
+      "Profitability": 0.35,
+      "Value": 0.20,
+      "Leverage": -0.10
+    },
+    "alpha_scale": 0.025,
+    "neutralize_market": true,
+    "neutralize_sectors": true,
+    "neutralize_styles": ["Beta"]
+  }
+}

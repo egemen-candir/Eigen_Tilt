@@ -1,0 +1,72 @@
+{
+  "name": "direct_indexing_tlh",
+  "description": "Tax-Aware Direct Indexing & Tax-Loss Harvesting (Top-500 cap proxy, 1.2% TE cap, 40.8% ST / 23.8% LT NIIT rates, IRS §1091 CIK wash-sale guard)",
+  "nav_usd": 10000000.0,
+  "benchmark_type": "TOP_500_CAP",
+  "deduplicate_benchmark_cik": false,
+  "objective": {
+    "mode": "TAX_LOSS_HARVEST",
+    "alpha_weight": 0.0,
+    "risk_aversion_total_factor": 0.0,
+    "risk_aversion_total_specific": 0.0,
+    "risk_aversion_active_factor": 12.0,
+    "risk_aversion_active_specific": 10.0,
+    "factor_tilt_weights": {},
+    "risk_free_rate": 0.0
+  },
+  "constraints": {
+    "book_type": "LONG_ONLY",
+    "min_cash": 0.0,
+    "max_cash": 0.0,
+    "net_exposure_min": 1.0,
+    "net_exposure_max": 1.0,
+    "gross_exposure_min": 1.0,
+    "gross_exposure_max": 1.0,
+    "max_short_exposure": 0.0,
+    "min_weight": 0.0,
+    "max_weight": 0.09,
+    "active_weight_min": -0.025,
+    "active_weight_max": 0.025,
+    "max_tracking_error": 0.012,
+    "default_sector_active_band": 0.02,
+    "style_active_bounds": {
+      "Beta": [-0.15, 0.15],
+      "Size": [-0.30, 0.30]
+    },
+    "min_adv_usd": 2000000.0,
+    "auto_relax_on_infeasible": true
+  },
+  "costs": {
+    "enable_linear_tc": true,
+    "linear_tc_bps": 3.0,
+    "use_liquidity_spread_model": false,
+    "enable_market_impact": false,
+    "cost_aversion": 1.0,
+    "enable_borrow_cost": false
+  },
+  "tax": {
+    "enabled": true,
+    "st_tax_rate": 0.408,
+    "lt_tax_rate": 0.238,
+    "state_tax_rate": 0.0,
+    "tax_aversion": 1.0,
+    "loss_benefit_multiplier": 1.0,
+    "max_net_realized_gain_pct": 0.01,
+    "min_harvest_loss_pct": 0.02,
+    "min_harvest_loss_usd": 250.0,
+    "defer_short_to_long_days": 30,
+    "defer_short_to_long_penalty": 0.05,
+    "defer_short_to_long_hard": false,
+    "enforce_wash_sale_30d": true,
+    "wash_sale_mode": "TWO_PASS_CONVEX"
+  },
+  "cardinality": {
+    "mode": "NONE",
+    "min_holding_weight": 0.0,
+    "min_trade_weight": 0.0
+  },
+  "alpha": {
+    "source": "none",
+    "factor_weights": {}
+  }
+}

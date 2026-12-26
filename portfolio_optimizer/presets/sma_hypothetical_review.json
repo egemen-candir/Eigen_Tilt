@@ -1,0 +1,88 @@
+{
+  "name": "sma_hypothetical_review",
+  "description": "Prospective Client Hypothetical Review (Tax Cost vs. Tracking Error evaluation for appreciated legacy portfolio transitioning to 130/30 SMA)",
+  "nav_usd": 5000000.0,
+  "benchmark_type": "TOP_500_CAP",
+  "deduplicate_benchmark_cik": false,
+  "objective": {
+    "mode": "TAX_LOSS_HARVEST",
+    "alpha_weight": 0.5,
+    "risk_aversion_total_factor": 0.0,
+    "risk_aversion_total_specific": 0.0,
+    "risk_aversion_active_factor": 8.0,
+    "risk_aversion_active_specific": 8.0,
+    "factor_tilt_weights": {},
+    "risk_free_rate": 0.0
+  },
+  "constraints": {
+    "book_type": "ACTIVE_EXTENSION",
+    "net_exposure_min": 1.0,
+    "net_exposure_max": 1.0,
+    "gross_exposure_min": 1.0,
+    "gross_exposure_max": 1.60,
+    "max_short_exposure": 0.30,
+    "min_weight": -0.02,
+    "max_weight": 0.10,
+    "max_short_weight": 0.02,
+    "max_tracking_error": 0.025,
+    "default_sector_active_band": 0.04,
+    "min_adv_usd": 5000000.0,
+    "block_extreme_squeeze_shorts": true,
+    "max_crowded_short_pct": 0.15,
+    "max_weighted_short_dtc": 6.0,
+    "priorities": {
+      "tax": "HARD",
+      "tracking_error": "SOFT_HIGH",
+      "sector": "SOFT_MEDIUM"
+    },
+    "auto_relax_on_infeasible": true
+  },
+  "costs": {
+    "enable_linear_tc": true,
+    "linear_tc_bps": 4.0,
+    "enable_market_impact": false,
+    "cost_aversion": 1.0,
+    "enable_borrow_cost": true,
+    "borrow_model_label": "Crowding-Tier Model",
+    "enable_financing": true,
+    "reference_rate": 0.045,
+    "debit_spread_bps": 60.0,
+    "rebate_spread_bps": 50.0,
+    "no_short_rebate": false,
+    "enable_short_dividend_cost": true
+  },
+  "tax": {
+    "enabled": true,
+    "st_tax_rate": 0.408,
+    "lt_tax_rate": 0.238,
+    "state_tax_rate": 0.0,
+    "tax_aversion": 1.0,
+    "loss_benefit_multiplier": 1.0,
+    "max_net_realized_gain_pct": 0.015,
+    "defer_short_to_long_days": 30,
+    "enforce_wash_sale_30d": true,
+    "hard_block_prior_30d_buys": false,
+    "enforce_constructive_sale_1259": true,
+    "wash_sale_mode": "TWO_PASS_CONVEX"
+  },
+  "cardinality": {
+    "mode": "CONVEX_POLISH",
+    "max_long_names": 200,
+    "max_short_names": 75,
+    "min_holding_weight": 0.0015,
+    "min_trade_weight": 0.0,
+    "reweighted_l1_iters": 1
+  },
+  "alpha": {
+    "source": "factor_composite",
+    "factor_weights": {
+      "Momentum": 0.35,
+      "Profitability": 0.35,
+      "Value": 0.30
+    },
+    "alpha_scale": 0.015,
+    "neutralize_market": true,
+    "neutralize_sectors": true,
+    "neutralize_styles": ["Beta"]
+  }
+}

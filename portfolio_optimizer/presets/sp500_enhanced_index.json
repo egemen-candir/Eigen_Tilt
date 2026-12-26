@@ -1,0 +1,75 @@
+{
+  "name": "sp500_enhanced_index",
+  "description": "US Large-Cap 500 Enhanced Index (Top-500 Cap Proxy, Long-Only, 1.5% TE cap, tight +/-1.5% sector bands, Quality+Momentum composite alpha, 3/2-power market impact)",
+  "nav_usd": 50000000.0,
+  "benchmark_type": "TOP_500_CAP",
+  "deduplicate_benchmark_cik": false,
+  "objective": {
+    "mode": "ALPHA_MAX",
+    "alpha_weight": 1.0,
+    "risk_aversion_total_factor": 0.0,
+    "risk_aversion_total_specific": 0.0,
+    "risk_aversion_active_factor": 4.0,
+    "risk_aversion_active_specific": 3.0,
+    "factor_tilt_weights": {},
+    "risk_free_rate": 0.0
+  },
+  "constraints": {
+    "book_type": "LONG_ONLY",
+    "min_cash": 0.0,
+    "max_cash": 0.0,
+    "net_exposure_min": 1.0,
+    "net_exposure_max": 1.0,
+    "gross_exposure_min": 1.0,
+    "gross_exposure_max": 1.0,
+    "max_short_exposure": 0.0,
+    "min_weight": 0.0,
+    "max_weight": 0.08,
+    "active_weight_min": -0.015,
+    "active_weight_max": 0.015,
+    "max_tracking_error": 0.015,
+    "max_turnover": 0.25,
+    "default_sector_active_band": 0.015,
+    "style_active_bounds": {
+      "Beta": [-0.15, 0.15],
+      "Size": [-0.25, 0.25],
+      "Residual Volatility": [-0.30, 0.20]
+    },
+    "max_days_to_liquidate": 2.0,
+    "adv_participation": 0.10,
+    "min_adv_usd": 5000000.0,
+    "auto_relax_on_infeasible": true
+  },
+  "costs": {
+    "enable_linear_tc": true,
+    "linear_tc_bps": 4.0,
+    "use_liquidity_spread_model": true,
+    "spread_base_bps": 1.5,
+    "spread_coeff_bps": 2000.0,
+    "enable_market_impact": true,
+    "market_impact_kappa": 0.12,
+    "adv_floor_usd": 500000.0,
+    "cost_aversion": 1.0,
+    "enable_borrow_cost": false
+  },
+  "tax": {
+    "enabled": false
+  },
+  "cardinality": {
+    "mode": "NONE",
+    "min_holding_weight": 0.0,
+    "min_trade_weight": 0.0
+  },
+  "alpha": {
+    "source": "factor_composite",
+    "factor_weights": {
+      "Momentum": 0.35,
+      "Profitability": 0.35,
+      "Value": 0.30
+    },
+    "alpha_scale": 0.015,
+    "neutralize_market": true,
+    "neutralize_sectors": true,
+    "neutralize_styles": ["Beta"]
+  }
+}

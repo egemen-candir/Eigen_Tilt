@@ -1,0 +1,30 @@
+# Python & isolated module virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+risk_model/.venv/
+portfolio_optimizer/.venv/
+.pytest_cache/
+risk_model/.pytest_cache/
+portfolio_optimizer/.pytest_cache/
+
+# Local data caches, demo snapshots, and generated model/optimizer outputs
+risk_model/data/
+risk_model/results/
+portfolio_optimizer/results/
+portfolio_optimizer/sample_risk_runs/
+*.parquet
+*.npz
+
+# Local scratch / temporary build folder (excluded from GitHub upload)
+/.tmp/
+
+# Secrets / environment
+.env
+*.key
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
